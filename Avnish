@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine, Tanu Darling? ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+        img {
+            width: 180px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 55px;
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
+        }
+        #yesBtn:hover { transform: scale(1.1); background: #ff1a4a; }
+        #noBtn {
+            background: #8e8e8e;
+            color: white;
+            position: absolute;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="main-content">
+        <img id="display-img" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndW1yZzhqYndpbmR2ZzR6bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/KzM1lAfJjCW3Ic7JpP/giphy.gif" alt="Cute Cat">
+        <h1 id="question">Tanu Darling, Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveBtn()" onclick="moveBtn()">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function moveBtn() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        btn.style.position = 'fixed';
+    }
+
+    function celebrate() {
+        document.getElementById('question').innerHTML = "I Knew It! I Love You, Tanu! 🥰💖";
+        document.getElementById('display-img').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWp0bmR6dzN4bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpN61i/giphy.gif";
+        document.querySelector('.buttons').style.display = 'none';
+
+        // कॉन्फेटी (Fireworks) इफेक्ट
+        var duration = 10 * 1000;
+        var animationEnd = Date.now() + duration;
+        var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+        function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+        var interval = setInterval(function() {
+            var timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) return clearInterval(interval);
+            var particleCount = 50 * (timeLeft / duration);
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
